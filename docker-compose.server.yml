@@ -87,7 +87,7 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
       - --skip-character-set-client-handshake
-      - --skip-innodb-read-only-compressed
+      - --innodb-snapshot-isolation=OFF
       # ports:
       # - "3308:3306"
     environment:
@@ -106,7 +106,7 @@ services:
       default:
 
   redis-cache:
-    image: redis:7.4-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     healthcheck:
       test: [ "CMD", "redis-cli", "ping" ]
@@ -120,7 +120,7 @@ services:
         volume: {}
 
   redis-queue:
-    image: redis:7.4-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     healthcheck:
       test: [ "CMD", "redis-cli", "ping" ]

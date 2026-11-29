@@ -377,7 +377,7 @@ Key differences in production mode:
 - Services restart automatically (`restart: unless-stopped`)
 - Health check dependencies ensure proper startup order
 - External network support for reverse proxies
-- Updated Redis versions (7.4-alpine)
+- Redis 8 (`redis:8-alpine`) and MariaDB 11.8
 
 ### Resource Requirements
 
