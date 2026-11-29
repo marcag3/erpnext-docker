@@ -10,6 +10,11 @@ bench set-config -g redis_cache "redis://${REDIS_CACHE:-redis-cache:6379}"
 bench set-config -g redis_queue "redis://${REDIS_QUEUE:-redis-queue:6379}"
 bench set-config -g redis_socketio "redis://${REDIS_QUEUE:-redis-queue:6379}"
 bench set-config -gp socketio_port ${SOCKETIO_PORT:-9000}
+# The websocket server asks the web who each browser is: call gunicorn inside this
+# container. Otherwise it calls the browser's origin, which nginx rebuilds as http://
+# behind a TLS proxy: the redirect to https drops the session cookie (all users Guest)
+bench set-config -g webserver_host 127.0.0.1
+bench set-config -gp webserver_port 8000
 bench set-config -g server_script_enabled 1
 
 # Configure logging to stdout/stderr for Docker
