@@ -47,6 +47,13 @@ RUN echo "apps revision: ${APPS_REV:-unset}" && export APP_INSTALL_ARGS="" && \
     (cd sites && ../env/bin/python -c "from print_designer.install import find_or_download_chromium_executable as f; f()") && \
     test -n "$(find chromium -type f -name headless_shell)"; \
   fi && \
+  # Frappe parses request bodies with orjson before it checks the login, and orjson has
+  # critical CVEs its maintainer has not fixed (CVE-2026-120506, CVE-2026-111182).
+  # meteorjson is Trail of Bits' fork, patched until 2027-05-31; its [orjson] extra makes
+  # `import orjson` load it in this virtualenv. orjson stays installed, since Frappe
+  # requires it. Remove this step once Frappe requires a fixed orjson
+  env/bin/python -m pip install --no-cache-dir "meteorjson[orjson]>=3.13,<4" && \
+  env/bin/python -c "import orjson, sys; sys.exit('meteorjson' not in orjson.__file__)" && \
   chmod -R g=u .
 
 # Use pre-built frappe/base image for the runtime
